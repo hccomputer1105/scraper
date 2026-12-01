@@ -1,0 +1,21 @@
+# Entorno virtual y caché de Python
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Credenciales y variables de entorno (NUNCA subir a Git)
+.env
+.env.local
+
+# Base de datos local y sesiones privadas
+*.db
+*.sqlite
+*.sqlite3
+*.session
+*.session-journal
+
+# Archivos temporales y del editor
+.vscode/
+.DS_Store
+Thumbs.db

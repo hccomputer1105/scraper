@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prospección B2B &amp; Generador Multicanal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
+  <div class="max-w-7xl mx-auto px-4 py-8">
+    <!-- Encabezado -->
+    <header class="flex flex-col md:flex-row md:items-center md:justify-between border-b border-slate-800 pb-6 mb-6">
+      <div>
+        <h1 class="text-2xl font-bold text-white tracking-tight">Prospección B2B &amp; Base de Datos Comercial</h1>
+        <p class="text-slate-400 text-sm mt-1">Extracción web, LinkedIn X-Ray, Telegram, OCR de Flyers y Secuencias Multicanal</p>
+      </div>
+      <div class="mt-4 md:mt-0 flex items-center gap-3">
+        <label for="providerSelect" class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Motor IA:</label>
+        <select id="providerSelect" class="bg-slate-900 border border-slate-700 text-slate-200 text-sm rounded-lg px-3 py-2 focus:outline-none focus:border-emerald-500">
+          <option value="gemini" selected>Google Gemini</option>
+          <option value="deepseek">DeepSeek Chat</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- Módulo 1: Buscador Automático por Nicho y Ciudad -->
+    <section class="bg-slate-900 border border-slate-800 rounded-xl p-6 mb-6 shadow-lg">
+      <h2 class="text-xs font-bold uppercase tracking-wider text-sky-400 mb-3">
+        1A. Descubrimiento Automático de Empresas en la Web
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+        <input id="nicheInput" type="text" placeholder="Rubro / Nicho (ej: Fábricas de plásticos)" class="bg-slate-950 border border-slate-700 rounded-lg p-2.5 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-sky-500" />
+        <input id="locationInput" type="text" placeholder="Ciudad / País (ej: Caracas Venezuela)" class="bg-slate-950 border border-slate-700 rounded-lg p-2.5 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-sky-500" />
+        <select id="limitSelect" class="bg-slate-950 border border-slate-700 rounded-lg p-2.5 text-sm text-slate-200 focus:outline-none focus:border-sky-500">
+          <option value="10">Buscar hasta 10 empresas</option>
+          <option value="20" selected>Buscar hasta 20 empresas</option>
+          <option value="30">Buscar hasta 30 empresas</option>
+        </select>
+        <button id="discoverBtn" onclick="discoverWebsites()" class="bg-sky-600 hover:bg-sky-500 text-white font-semibold text-sm px-4 py-2.5 rounded-lg transition cursor-pointer disabled:opacity-50">
+          Buscar Empresas en Web
+        </button>
+      </div>
+    </section>
+
+    <!-- Módulo 1B: LinkedIn X-Ray -->
+    <section class="bg-slate-900 border border-indigo-900/60 rounded-xl p-6 mb-6 shadow-lg">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-indigo-400">
+          1B. LinkedIn X-Ray Search — Decisores y Correos Directivos
+        </h2>
+        <span class="text-[11px] text-slate-400">Búsqueda externa sin bloqueo + cruce con dominio corporativo</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+        <input id="liRolesInput" type="text" value="Gerente General OR Director OR CEO" placeholder="Cargos objetivo" class="bg-slate-950 border border-slate-700 rounded-lg p-2.5 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-indigo-500" />
+        <input id="liIndustryInput" type="text" placeholder="Sector / Industria (ej: Alimentos)" class="bg-slate-950 border border-slate-700 rounded-lg p-2.5 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-indigo-500" />
+        <input id="liLocationInput" type="text" placeholder="Ciudad / País (ej: Caracas Venezuela)" class="bg-slate-950 border border-slate-700 rounded-lg p-2.5 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-indigo-500" />
+        <button id="liSearchBtn" onclick="searchLinkedInXRay()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm px-4 py-2.5 rounded-lg transition cursor-pointer disabled:opacity-50">
+          Buscar Directivos (X-Ray)
+        </button>
+      </div>
+    </section>
+
+    <!-- Módulo 1C: Telegram B2B -->
+    <section class="bg-slate-900 border border-cyan-900/60 rounded-xl p-6 mb-6 shadow-lg space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-cyan-400">
+          1C. Telegram B2B — Canales y Grupos Empresariales (Texto + Imágenes)
+        </h2>
+        <span class="text-[11px] text-slate-400">Analiza publicaciones y flyers adjuntos en canales públicos</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+        <input id="tgNicheInput" type="text" placeholder="Rubro (ej: empleos, mayoristas)" class="bg-slate-950 border border-slate-700 rounded-lg p-2.5 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-cyan-500" />
+        <input id="tgLocationInput" type="text" placeholder="Ciudad / País (ej: Venezuela)" class="bg-slate-950 border border-slate-700 rounded-lg p-2.5 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-cyan-500" />
+        <button id="tgDiscoverBtn" onclick="discoverTelegramChannels()" class="bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-800/60 font-semibold text-sm px-4 py-2.5 rounded-lg transition cursor-pointer disabled:opacity-50">
+          Buscar Canales Públicos
+        </button>
+        <button id="tgExtractBtn" onclick="extractTelegramLeads()" class="bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-sm px-4 py-2.5 rounded-lg transition cursor-pointer disabled:opacity-50">
+          Extraer Empresas de Canales
+        </button>
+      </div>
+      <div>
+        <input id="tgChannelsInput" type="text" placeholder="Canales separados por coma (ej: @Empleos_En_Venezuela, https://t.me/canal)" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2.5 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-cyan-500" />
+      </div>
+    </section>
+
+    <!-- Módulo 1D: Extractor OCR de Flyers -->
+    <section class="bg-slate-900 border border-amber-900/60 rounded-xl p-6 mb-6 shadow-lg">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-amber-400">
+          1D. Extractor OCR de Anuncios e Imágenes (Instagram / WhatsApp / Flyers)
+        </h2>
+        <span class="text-[11px] text-slate-400">Sube capturas de anuncios y extrae correos, teléfonos y dominio</span>
+      </div>
+      <div class="flex flex-col md:flex-row items-center gap-3">
+        <input id="flyerFilesInput" type="file" accept="image/*" multiple class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-sm text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-amber-600 file:text-white hover:file:bg-amber-500 cursor-pointer" />
+        <button id="ocrBtn" onclick="uploadAndExtractImages()" class="w-full md:w-auto whitespace-nowrap bg-amber-600 hover:bg-amber-500 text-white font-semibold text-sm px-5 py-2.5 rounded-lg transition cursor-pointer disabled:opacity-50">
+          Leer Imágenes y Guardar
+        </button>
+      </div>
+    </section>
+
+    <!-- Módulo 2: Configuración de Campaña y Extracción Web -->
+    <section class="bg-slate-900 border border-slate-800 rounded-xl p-6 mb-8 shadow-lg space-y-4">
+      <h2 class="text-xs font-bold uppercase tracking-wider text-emerald-400">
+        2. Configuración de Oferta / Perfil y Extracción de Dominios
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div class="md:col-span-2">
+          <label for="serviceOfferInput" class="block text-xs font-semibold text-slate-400 mb-1">
+            Tu Servicio, Oferta Comercial o Perfil Profesional (base para los mensajes)
+          </label>
+          <input id="serviceOfferInput" type="text" placeholder="Ej: Desarrollo de sistemas a medida y automatización IA / o Especialista en Administración y Facturación" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2.5 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-emerald-500" />
+        </div>
+        <div>
+          <label for="senderNameInput" class="block text-xs font-semibold text-slate-400 mb-1">
+            Tu Nombre / Firma Remitente
+          </label>
+          <input id="senderNameInput" type="text" placeholder="Ej: Héctor Reyes - Consultor TI" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2.5 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-emerald-500" />
+        </div>
+      </div>
+
+      <div>
+        <label for="domainsInput" class="block text-xs font-semibold text-slate-400 mb-1">
+          Cola de URLs / Dominios a Procesar (uno por línea)
+        </label>
+        <textarea id="domainsInput" rows="3" placeholder="https://favenpa.org/index.php/directorio-de-asociados-footer" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2.5 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-emerald-500"></textarea>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+        <div class="flex items-center gap-3">
+          <button id="startBtn" onclick="startScraping()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm px-5 py-2.5 rounded-lg transition cursor-pointer disabled:opacity-50">
+            Extraer y Guardar en Base de Datos
+          </button>
+          <button onclick="downloadCSV()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm px-4 py-2.5 rounded-lg border border-slate-700 transition cursor-pointer">
+            Exportar Base Completa (CSV)
+          </button>
+        </div>
+        <span id="statusText" class="text-xs text-slate-400">Base de datos lista</span>
+      </div>
+
+      <div id="progressWrapper" class="hidden pt-1">
+        <div class="w-full bg-slate-800 rounded-full h-2.5 overflow-hidden">
+          <div id="progressBar" class="bg-emerald-500 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Módulo 3: Base de Datos Persistente (SQLite) -->
+    <section class="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-lg">
+      <div class="p-4 border-b border-slate-800 flex flex-col md:flex-row md:items-center md:justify-between gap-3 bg-slate-950/50">
+        <div class="flex items-center gap-2">
+          <h3 class="text-sm font-bold text-white">Base de Datos de Empresas</h3>
+          <span id="totalBadge" class="bg-emerald-500/20 text-emerald-300 text-xs px-2.5 py-0.5 rounded-full font-semibold">0</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="searchFilter" type="text" oninput="loadLeadsFromDB()" placeholder="Filtrar por empresa, correo o rubro..." class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-emerald-500" />
+          <select id="statusFilter" onchange="loadLeadsFromDB()" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-emerald-500">
+            <option value="Todos">Todos los estados</option>
+            <option value="Nuevo">Nuevo</option>
+            <option value="Contactado">Contactado</option>
+            <option value="Respondió">Respondió</option>
+            <option value="Reunión">Reunión</option>
+            <option value="Descartado">Descartado</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-950/70 border-b border-slate-800 text-xs uppercase tracking-wider text-slate-400">
+              <th class="py-3.5 px-4">Empresa / Rubro</th>
+              <th class="py-3.5 px-4">Correos Verificados</th>
+              <th class="py-3.5 px-4">Teléfonos &amp; RRSS</th>
+              <th class="py-3.5 px-4">Resumen</th>
+              <th class="py-3.5 px-4">Acciones &amp; CRM</th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody" class="divide-y divide-slate-800 text-sm"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL GENERADOR DE SECUENCIAS MULTICANAL -->
+  <div id="sequenceModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <!-- Header Modal -->
+      <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-950">
+        <div>
+          <h3 id="modalCompanyTitle" class="text-lg font-bold text-white">Generador de Secuencia Multicanal</h3>
+          <p class="text-xs text-slate-400">Personaliza el objetivo de la campaña y copia los textos con un clic</p>
+        </div>
+        <button onclick="closeSequenceModal()" class="text-slate-400 hover:text-white text-xl font-bold px-2 cursor-pointer">&times;</button>
+      </div>
+
+      <!-- Barra de configuración de campaña -->
+      <div class="px-6 py-4 bg-slate-900/90 border-b border-slate-800 grid grid-cols-1 md:grid-cols-3 gap-3 items-end">
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-emerald-400 mb-1">Tipo de Campaña</label>
+          <select id="modalCampaignType" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-slate-100 focus:outline-none focus:border-emerald-500">
+            <option value="venta_servicios">Venta de Servicios B2B</option>
+            <option value="busqueda_empleo">Búsqueda de Empleo / Postulación</option>
+            <option value="alianza_estrategica">Alianza Estratégica / Partnership</option>
+            <option value="catalogo_productos">Catálogo / Proveeduría Mayorista</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Servicio específico o Cargo a postular</label>
+          <input id="modalOfferOverride" type="text" placeholder="Ej: Sistemas web / o Cajero-Facturación" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-slate-100 focus:outline-none focus:border-emerald-500" />
+        </div>
+        <div>
+          <button id="modalRegenerateBtn" onclick="runSequenceGeneration()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs py-2.5 px-4 rounded-lg transition cursor-pointer disabled:opacity-50">
+            Generar / Actualizar Mensajes
+          </button>
+        </div>
+      </div>
+
+      <!-- Pestañas de canales -->
+      <div class="px-6 pt-3 border-b border-slate-800 flex flex-wrap gap-2 bg-slate-950/40">
+        <button onclick="switchSeqTab('email_1')" id="tab_email_1" class="seq-tab px-3 py-2 text-xs font-semibold rounded-t-lg bg-emerald-600 text-white cursor-pointer">Correo 1 (Contacto)</button>
+        <button onclick="switchSeqTab('email_2')" id="tab_email_2" class="seq-tab px-3 py-2 text-xs font-semibold rounded-t-lg bg-slate-800 text-slate-300 cursor-pointer">Correo 2 (Día 4)</button>
+        <button onclick="switchSeqTab('email_3')" id="tab_email_3" class="seq-tab px-3 py-2 text-xs font-semibold rounded-t-lg bg-slate-800 text-slate-300 cursor-pointer">Correo 3 (Cierre)</button>
+        <button onclick="switchSeqTab('whatsapp_telegram')" id="tab_whatsapp_telegram" class="seq-tab px-3 py-2 text-xs font-semibold rounded-t-lg bg-slate-800 text-slate-300 cursor-pointer">WhatsApp / Telegram</button>
+        <button onclick="switchSeqTab('instagram_post')" id="tab_instagram_post" class="seq-tab px-3 py-2 text-xs font-semibold rounded-t-lg bg-slate-800 text-slate-300 cursor-pointer">Instagram</button>
+        <button onclick="switchSeqTab('facebook_post')" id="tab_facebook_post" class="seq-tab px-3 py-2 text-xs font-semibold rounded-t-lg bg-slate-800 text-slate-300 cursor-pointer">Facebook</button>
+      </div>
+
+      <!-- Contenido dinámico de la pestaña -->
+      <div class="p-6 overflow-y-auto flex-1 space-y-4">
+        <div id="modalLoading" class="hidden py-12 text-center text-emerald-400 text-sm font-semibold">
+          Redactando secuencia personalizada con IA...
+        </div>
+
+        <div id="modalContentArea" class="space-y-4">
+          <div id="subjectBlock">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold uppercase text-slate-400">Asunto del Correo</span>
+              <button onclick="copyField('seqSubjectInput', this)" class="text-xs bg-slate-800 hover:bg-slate-700 text-emerald-300 px-2.5 py-1 rounded border border-slate-700 cursor-pointer">Copiar Asunto</button>
+            </div>
+            <input id="seqSubjectInput" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2.5 text-sm text-white" />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <span id="bodyLabel" class="text-xs font-bold uppercase text-slate-400">Mensaje / Copy</span>
+              <button onclick="copyField('seqBodyTextarea', this)" class="text-xs bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-3 py-1 rounded cursor-pointer">Copiar Texto Completo</button>
+            </div>
+            <textarea id="seqBodyTextarea" rows="9" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-3 text-sm text-slate-100 leading-relaxed"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentDbLeads = [];
+    let activeLeadId = null;
+    let currentSequenceData = null;
+    let activeTabKey = "email_1";
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadLeadsFromDB();
+    });
+
+    function badgeColor(status) {
+      if (status.includes("Directo")) return "bg-emerald-500/20 text-emerald-300 border-emerald-500/30";
+      if (status.includes("Departamental")) return "bg-sky-500/20 text-sky-300 border-sky-500/30";
+      if (status.includes("Sugerido")) return "bg-amber-500/20 text-amber-300 border-amber-500/30";
+      return "bg-rose-500/20 text-rose-300 border-rose-500/30";
+    }
+
+    async function discoverWebsites() {
+      const niche = document.getElementById("nicheInput").value.trim();
+      const location = document.getElementById("locationInput").value.trim();
+      const limit = document.getElementById("limitSelect").value;
+      const btn = document.getElementById("discoverBtn");
+      const statusText = document.getElementById("statusText");
+      if (!niche) { alert("Escribe un rubro o nicho."); return; }
+
+      btn.disabled = true;
+      statusText.textContent = `Buscando empresas de "${niche}"...`;
+      try {
+        const res = await fetch("/api/discover", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ niche, location, limit })
+        });
+        const data = await res.json();
+        const urls = data.urls || [];
+        const textarea = document.getElementById("domainsInput");
+        textarea.value = textarea.value.trim() ? `${textarea.value.trim()}\n${urls.join("\n")}` : urls.join("\n");
+        statusText.textContent = `Se encontraron ${urls.length} sitios web.`;
+      } finally { btn.disabled = false; }
+    }
+
+    async function searchLinkedInXRay() {
+      const roles = document.getElementById("liRolesInput").value.trim();
+      const industry = document.getElementById("liIndustryInput").value.trim();
+      const location = document.getElementById("liLocationInput").value.trim();
+      const service_offer = document.getElementById("serviceOfferInput").value.trim();
+      const btn = document.getElementById("liSearchBtn");
+      const statusText = document.getElementById("statusText");
+      if (!industry && !roles) { alert("Indica un sector o cargo."); return; }
+
+      btn.disabled = true;
+      statusText.textContent = `Ejecutando LinkedIn X-Ray...`;
+      try {
+        const res = await fetch("/api/linkedin-xray", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ roles, industry, location, service_offer, limit: 12 })
+        });
+        const data = await res.json();
+        await loadLeadsFromDB();
+        statusText.textContent = `LinkedIn X-Ray: ${(data.leads || []).length} directivos guardados.`;
+      } finally { btn.disabled = false; }
+    }
+
+    async function discoverTelegramChannels() {
+      const niche = document.getElementById("tgNicheInput").value.trim();
+      const location = document.getElementById("tgLocationInput").value.trim();
+      const btn = document.getElementById("tgDiscoverBtn");
+      const statusText = document.getElementById("statusText");
+      if (!niche) { alert("Escribe un rubro para buscar canales."); return; }
+
+      btn.disabled = true;
+      statusText.textContent = `Buscando canales públicos de Telegram...`;
+      try {
+        const res = await fetch("/api/telegram/discover", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ niche, location })
+        });
+        const data = await res.json();
+        const channels = data.channels || [];
+        const input = document.getElementById("tgChannelsInput");
+        input.value = input.value.trim() ? `${input.value.trim()}, ${channels.join(", ")}` : channels.join(", ");
+        statusText.textContent = `Se encontraron ${channels.length} canales públicos.`;
+      } finally { btn.disabled = false; }
+    }
+
+    async function extractTelegramLeads() {
+      const raw = document.getElementById("tgChannelsInput").value;
+      const channels = raw.split(",").map(c => c.trim()).filter(Boolean);
+      const service_offer = document.getElementById("serviceOfferInput").value.trim();
+      const btn = document.getElementById("tgExtractBtn");
+      const statusText = document.getElementById("statusText");
+      if (channels.length === 0) { alert("Ingresa al menos un @canal."); return; }
+
+      btn.disabled = true;
+      statusText.textContent = `Extrayendo texto y flyers de Telegram...`;
+      try {
+        const res = await fetch("/api/telegram/extract", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ channels, service_offer })
+        });
+        const data = await res.json();
+        await loadLeadsFromDB();
+        statusText.textContent = `Telegram: ${(data.leads || []).length} empresas extraídas.`;
+      } finally { btn.disabled = false; }
+    }
+
+    async function uploadAndExtractImages() {
+      const input = document.getElementById("flyerFilesInput");
+      const files = input.files;
+      const service_offer = document.getElementById("serviceOfferInput").value.trim();
+      const btn = document.getElementById("ocrBtn");
+      const statusText = document.getElementById("statusText");
+      if (!files || files.length === 0) { alert("Selecciona al menos una imagen."); return; }
+
+      btn.disabled = true;
+      statusText.textContent = `Leyendo ${files.length} imagen(es) con IA Vision...`;
+      const formData = new FormData();
+      for (let i = 0; i < files.length; i++) formData.append("files", files[i]);
+      formData.append("service_offer", service_offer);
+
+      try {
+        const res = await fetch("/api/extract-images", { method: "POST", body: formData });
+        const data = await res.json();
+        await loadLeadsFromDB();
+        input.value = "";
+        statusText.textContent = `OCR: ${(data.leads || []).length} empresa(s) guardadas.`;
+      } finally { btn.disabled = false; }
+    }
+
+    async function startScraping() {
+      const raw = document.getElementById("domainsInput").value;
+      const domains = raw.split("\n").map(d => d.trim()).filter(Boolean);
+      if (domains.length === 0) { alert("Ingresa al menos un dominio."); return; }
+
+      const provider = document.getElementById("providerSelect").value;
+      const service_offer = document.getElementById("serviceOfferInput").value;
+      const niche_tag = [document.getElementById("nicheInput").value.trim(), document.getElementById("locationInput").value.trim()].filter(Boolean).join(" - ") || "Directorio / Manual";
+
+      const startBtn = document.getElementById("startBtn");
+      const statusText = document.getElementById("statusText");
+      const progressWrapper = document.getElementById("progressWrapper");
+      const progressBar = document.getElementById("progressBar");
+
+      startBtn.disabled = true;
+      progressWrapper.classList.remove("hidden");
+      progressBar.style.width = "0%";
+
+      for (let i = 0; i < domains.length; i++) {
+        statusText.textContent = `Procesando (${i + 1}/${domains.length}): ${domains[i]}...`;
+        try {
+          await fetch("/api/scrape-one", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ domain: domains[i], provider, service_offer, niche_tag })
+          });
+          await loadLeadsFromDB();
+        } catch (err) { console.error(err); }
+        progressBar.style.width = `${Math.round(((i + 1) / domains.length) * 100)}%`;
+      }
+
+      statusText.textContent = `Extracción completada.`;
+      startBtn.disabled = false;
+    }
+
+    async function loadLeadsFromDB() {
+      const search = document.getElementById("searchFilter").value;
+      const status = document.getElementById("statusFilter").value;
+      const res = await fetch(`/api/leads?search=${encodeURIComponent(search)}&status=${encodeURIComponent(status)}`);
+      const data = await res.json();
+      currentDbLeads = data.leads || [];
+      document.getElementById("totalBadge").textContent = currentDbLeads.length;
+      renderTable(currentDbLeads);
+    }
+
+    async function updateStatus(id, newStatus) {
+      await fetch(`/api/leads/${id}/status`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status: newStatus })
+      });
+    }
+
+    function renderTable(leads) {
+      const tbody = document.getElementById("resultsBody");
+      if (leads.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-500">No hay empresas guardadas.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = leads.map(item => {
+        const emailsHtml = (item.verified_emails && item.verified_emails.length > 0)
+          ? item.verified_emails.map(e => `
+              <div class="mb-1.5">
+                <span class="font-mono text-xs text-slate-200 block">${e.email}</span>
+                <span class="inline-block text-[11px] px-2 py-0.5 rounded border ${badgeColor(e.status)}">${e.status}</span>
+              </div>
+            `).join("")
+          : `<span class="text-slate-500 text-xs">Sin correos</span>`;
+
+        const phones = (item.phones || []).join(", ") || "Sin teléfono";
+        const socials = (item.socials || []).join("<br>") || "";
+        const makers = (item.decision_makers || []).join("<br>") || "";
+
+        return `
+          <tr class="hover:bg-slate-800/40 align-top">
+            <td class="py-4 px-4">
+              <div class="font-semibold text-white">${item.company_name || item.domain}</div>
+              <div class="text-xs text-emerald-400 font-mono mt-0.5 break-all">${item.domain}</div>
+              <span class="inline-block mt-1.5 text-[11px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded">${item.niche || "Manual"}</span>
+            </td>
+            <td class="py-4 px-4">${emailsHtml}</td>
+            <td class="py-4 px-4 text-xs text-slate-300 space-y-1">
+              <div><strong class="text-slate-400">Tel:</strong> ${phones}</div>
+              ${makers ? `<div><strong class="text-slate-400">Contacto:</strong> ${makers}</div>` : ""}
+              ${socials ? `<div><strong class="text-slate-400">RRSS:</strong><br><span class="text-sky-400 break-all">${socials}</span></div>` : ""}
+            </td>
+            <td class="py-4 px-4 text-xs text-slate-300 max-w-md">
+              <p class="mb-2 text-slate-300">${item.summary || ""}</p>
+              ${item.cold_email_opener ? `<div class="bg-slate-950 border border-slate-800 rounded p-2 text-emerald-300 italic">"${item.cold_email_opener}"</div>` : ""}
+            </td>
+            <td class="py-4 px-4 space-y-2">
+              <button
+                onclick="openSequenceModal(${item.id})"
+                class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs px-3 py-2 rounded-lg transition cursor-pointer shadow"
+              >
+                Generar Campaña IA
+              </button>
+              <select onchange="updateStatus(${item.id}, this.value)" class="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-emerald-500">
+                ${["Nuevo", "Contactado", "Respondió", "Reunión", "Descartado"].map(st =>
+                  `<option value="${st}" ${item.status === st ? "selected" : ""}>${st}</option>`
+                ).join("")}
+              </select>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // --- Lógica del Modal de Secuencias ---
+    function openSequenceModal(leadId) {
+      activeLeadId = leadId;
+      const lead = currentDbLeads.find(l => l.id === leadId);
+      document.getElementById("modalCompanyTitle").textContent = `Secuencia Multicanal: ${lead ? lead.company_name : ""}`;
+      document.getElementById("modalOfferOverride").value = document.getElementById("serviceOfferInput").value.trim();
+
+      // Si el rubro proviene de empleos/vacantes, preselecciona búsqueda de empleo automáticamente
+      const nicheLower = ((lead && lead.niche) || "").toLowerCase();
+      if (nicheLower.includes("empleo") || nicheLower.includes("imagen")) {
+        document.getElementById("modalCampaignType").value = "busqueda_empleo";
+      } else {
+        document.getElementById("modalCampaignType").value = "venta_servicios";
+      }
+
+      document.getElementById("sequenceModal").classList.remove("hidden");
+      runSequenceGeneration();
+    }
+
+    function closeSequenceModal() {
+      document.getElementById("sequenceModal").classList.add("hidden");
+    }
+
+    async function runSequenceGeneration() {
+      if (!activeLeadId) return;
+      const campaign_type = document.getElementById("modalCampaignType").value;
+      const offer_or_profile = document.getElementById("modalOfferOverride").value.trim();
+      const sender_name = document.getElementById("senderNameInput").value.trim();
+      const provider = document.getElementById("providerSelect").value;
+
+      const loader = document.getElementById("modalLoading");
+      const contentArea = document.getElementById("modalContentArea");
+      const btn = document.getElementById("modalRegenerateBtn");
+
+      loader.classList.remove("hidden");
+      contentArea.classList.add("hidden");
+      btn.disabled = true;
+
+      try {
+        const res = await fetch(`/api/leads/${activeLeadId}/generate-sequence`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ campaign_type, offer_or_profile, sender_name, provider })
+        });
+        const data = await res.json();
+        currentSequenceData = data.sequence;
+        switchSeqTab("email_1");
+      } catch (e) {
+        alert("Error al generar la secuencia.");
+      } finally {
+        loader.classList.add("hidden");
+        contentArea.classList.remove("hidden");
+        btn.disabled = false;
+      }
+    }
+
+    function switchSeqTab(tabKey) {
+      activeTabKey = tabKey;
+      document.querySelectorAll(".seq-tab").forEach(el => {
+        el.classList.remove("bg-emerald-600", "text-white");
+        el.classList.add("bg-slate-800", "text-slate-300");
+      });
+      const activeBtn = document.getElementById(`tab_${tabKey}`);
+      if (activeBtn) {
+        activeBtn.classList.remove("bg-slate-800", "text-slate-300");
+        activeBtn.classList.add("bg-emerald-600", "text-white");
+      }
+
+      if (!currentSequenceData) return;
+
+      const subjectBlock = document.getElementById("subjectBlock");
+      const subjectInput = document.getElementById("seqSubjectInput");
+      const bodyTextarea = document.getElementById("seqBodyTextarea");
+      const bodyLabel = document.getElementById("bodyLabel");
+
+      if (tabKey.startsWith("email_")) {
+        subjectBlock.classList.remove("hidden");
+        subjectInput.value = (currentSequenceData[tabKey] && currentSequenceData[tabKey].subject) || "";
+        bodyTextarea.value = (currentSequenceData[tabKey] && currentSequenceData[tabKey].body) || "";
+        bodyLabel.textContent = "Cuerpo del Correo";
+      } else {
+        subjectBlock.classList.add("hidden");
+        bodyTextarea.value = currentSequenceData[tabKey] || "";
+        bodyLabel.textContent = tabKey === "whatsapp_telegram"
+          ? "Guion para WhatsApp / Telegram"
+          : (tabKey === "instagram_post" ? "Publicación / DM para Instagram" : "Publicación / Mensaje para Facebook");
+      }
+    }
+
+    function copyField(elementId, btnEl) {
+      const el = document.getElementById(elementId);
+      navigator.clipboard.writeText(el.value);
+      const original = btnEl.textContent;
+      btnEl.textContent = "¡Copiado!";
+      setTimeout(() => { btnEl.textContent = original; }, 1500);
+    }
+
+    function downloadCSV() {
+      if (currentDbLeads.length === 0) { alert("No hay registros."); return; }
+      const headers = ["ID", "Rubro", "Empresa", "Dominio", "Correos", "Verificacion", "Telefonos", "RRSS", "Directivos", "Resumen", "Opener_Cold_Email", "Estado_CRM"];
+      const rows = [headers.join(",")];
+
+      currentDbLeads.forEach(item => {
+        const emails = (item.verified_emails || []).map(e => e.email).join(" | ");
+        const statuses = (item.verified_emails || []).map(e => `${e.email} (${e.status})`).join(" | ");
+        const row = [
+          item.id, item.niche, item.company_name, item.domain, emails, statuses,
+          (item.phones || []).join(" | "), (item.socials || []).join(" | "),
+          (item.decision_makers || []).join(" | "), item.summary, item.cold_email_opener, item.status
+        ].map(val => `"${String(val || "").replace(/"/g, '""')}"`);
+        rows.push(row.join(","));
+      });
+
+      const blob = new Blob(["\uFEFF" + rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `base_datos_b2b_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+  </script>
+</body>
+</html>
