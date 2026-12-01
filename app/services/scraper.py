@@ -7,6 +7,8 @@ from playwright.async_api import async_playwright
 
 KEYWORDS = ("contact", "contacto", "about", "nosotros", "team", "equipo", "legal", "aviso")
 
+
+
 def normalize_url(domain: str) -> str:
     domain = domain.strip()
     if not domain.startswith(("http://", "https://")):
@@ -32,7 +34,16 @@ async def _run_playwright(domain: str) -> dict:
 
     try:
         async with async_playwright() as p:
-            browser = await p.chromium.launch(headless=True)
+            browser = await p.chromium.launch(
+        headless=True,
+        args=[
+            "--no-sandbox",
+            "--disable-dev-shm-usage",
+            "--disable-gpu",
+            "--single-process",
+            "--no-zygote"
+        ]
+    )
             context = await browser.new_context(
                 ignore_https_errors=True,
                 user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
