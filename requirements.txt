@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+playwright==1.49.0
+beautifulsoup4
+dnspython
+google-genai
+openai
+python-dotenv
+ddgs
+httpx
+python-multipart
+telethon
+psycopg2-binary
